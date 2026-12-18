@@ -1,15 +1,21 @@
+@"
+# Antigravity
+.antigravity/
+.antigravityignore
+
+# Dependencias y compilación
 node_modules/
-venv/
 dist/
 .astro/
 .wrangler/
-pdf/
-pdfs_comprimidos/
-*.pdf
-*.xlsx
-*.xls
-subidos_ok.txt
-errores_subida.txt
-comprimir_pdfs.py
-subir_a_r2.py
+
+# Variables de entorno y secretos (¡muy importante!)
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+"@ | Out-File -FilePath .gitignore -Encoding utf8
+# Python
 __pycache__/
+*.pyc
