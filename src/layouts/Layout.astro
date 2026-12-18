@@ -1,0 +1,127 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { FontSizeSelector } from '../components/FontSizeSelector';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Archivo público de ordenanzas municipales del Concejo Deliberante de Tartagal, Provincia de Salta.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try {
+        var s = localStorage.getItem('tartagal-font-scale');
+        var map = { normal: '100%', grande: '112.5%', extra: '125%' };
+        if (s && map[s]) {
+          document.documentElement.style.fontSize = map[s];
+          document.documentElement.dataset.fontScale = s;
+        }
+      } catch (e) {}
+    </script>
+    <ClientRouter />
+  </head>
+  <body class="bg-[#FAFAFA] text-[#0F172A] antialiased selection:bg-[#065F46] selection:text-white">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[2px] focus:border-[1.5px] focus:border-[#0F172A] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0F172A]"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <div class="border-b-[1.5px] border-[#0F172A] bg-white">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <p class="font-[family-name:var(--font-mono)] text-xs font-semibold tracking-wider text-[#0F172A] uppercase">
+          Concejo Deliberante · Tartagal · Salta
+        </p>
+        <FontSizeSelector client:load />
+      </div>
+    </div>
+
+    <header class="border-b-[1.5px] border-[#0F172A] bg-[#FAFAFA]">
+      <div class="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center lg:col-span-8">
+          <img
+            src="/logo.png"
+            alt="Logo Concejo Deliberante de Tartagal"
+            class="h-14 w-auto object-contain border-[1.5px] border-[#0F172A] bg-white p-2 rounded-[2px]"
+          />
+
+          <div class="min-w-0 space-y-1.5">
+            <p class="font-[family-name:var(--font-mono)] text-xs font-semibold tracking-widest text-[#065F46] uppercase">
+              Digesto Normativo Municipal
+            </p>
+            <h1 class="font-[family-name:var(--font-display)] text-2xl leading-tight font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+              Buscador de Ordenanzas Municipales
+            </h1>
+            <p class="max-w-2xl text-sm leading-relaxed text-[#475569]">
+              Consulta ciudadana del archivo legislativo de la ciudad de Tartagal por número, año, fecha de sanción y texto digitalizado.
+            </p>
+          </div>
+        </div>
+
+        <aside
+          aria-label="Información de coordinación legislativa"
+          class="rounded-[2px] border-[1.5px] border-[#0F172A] bg-white p-4 lg:col-span-4"
+        >
+          <dl class="space-y-2 text-xs">
+            <div class="flex items-baseline justify-between gap-3 border-b border-[#E2E8F0] pb-2">
+              <dt class="font-[family-name:var(--font-mono)] font-semibold text-[#475569] uppercase">
+                Dependencia
+              </dt>
+              <dd class="text-right font-semibold text-[#0F172A]">
+                Coordinación Legislativa
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 border-b border-[#E2E8F0] pb-2">
+              <dt class="font-[family-name:var(--font-mono)] font-semibold text-[#475569] uppercase">
+                Sede
+              </dt>
+              <dd class="text-right font-medium text-[#0F172A]">
+                San Martín 354, Tartagal
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-3">
+              <dt class="font-[family-name:var(--font-mono)] font-semibold text-[#475569] uppercase">
+                Horario
+              </dt>
+              <dd class="text-right font-[family-name:var(--font-mono)] font-semibold text-[#0F172A]">
+                Lun–Vie 07:30–13:00
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </header>
+
+    <main id="contenido-principal" class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <slot />
+    </main>
+
+    <footer class="mt-12 border-t-[1.5px] border-[#0F172A] bg-white">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 font-[family-name:var(--font-mono)] text-xs text-[#475569] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p>Concejo Deliberante de Tartagal · Oficina de Coordinación Legislativa</p>
+        <p>San Martín 354 · CP 4560 · Provincia de Salta</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+node_modules/
+venv/
+dist/
+.astro/
+.wrangler/
+pdf/
+pdfs_comprimidos/
+*.pdf
+*.xlsx
+*.xls
+subidos_ok.txt
+errores_subida.txt
+comprimir_pdfs.py
+subir_a_r2.py
+__pycache__/
