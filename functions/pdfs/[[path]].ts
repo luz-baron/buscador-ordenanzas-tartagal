@@ -1,3 +1,7 @@
+import rawPdfMap from '../../src/data/pdf_map.json';
+
+const pdfMap: Record<string, string> = rawPdfMap;
+
 interface PdfObjectBody {
   body: ReadableStream<Uint8Array>;
   size: number;
@@ -40,9 +44,18 @@ export async function onRequestGet({
     return new Response('No encontrado', { status: 404 });
   }
 
-  const object = await env.ORDENANZAS_PDFS.get(`pdfs/${segments.join('/')}`, {
-    range: request.headers,
-  });
+  const requestedKey = segments.join('/');
+  const mappedKey = pdfMap[requestedKey];
+  const primaryKey = mappedKey ? `pdfs/${mappedKey}` : `pdfs/${requestedKey}`;
+  const object =
+    (await env.ORDENANZAS_PDFS.get(primaryKey, {
+      range: request.headers,
+    })) ??
+    (mappedKey
+      ? await env.ORDENANZAS_PDFS.get(`pdfs/${requestedKey}`, {
+          range: request.headers,
+        })
+      : null);
   if (!object) return new Response('No encontrado', { status: 404 });
 
   const headers = new Headers();
